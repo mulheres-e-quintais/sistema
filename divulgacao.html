@@ -189,6 +189,12 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
 
 /* a marca do projeto no rodapé, como no sistema */
 footer b { font-family: var(--marca); }
+/* tablet e tela larga (iPad em pé incluído): marca à esquerda e as instituições à direita, alinhados pela esquerda (centralizado ficava solto no meio da faixa) */
+@media (min-width: 700px) {
+  footer { text-align: left; padding: 44px 0 96px; }   /* embaixo, espaço para o botão Topo não ficar por cima do texto */
+  footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 48px; justify-items: stretch; align-items: start; }
+  footer .fd { max-width: none; justify-items: start; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.18); }
+}
 
 </style>
 </head>
@@ -434,7 +440,10 @@ footer b { font-family: var(--marca); }
   [].forEach.call(document.querySelectorAll('[data-magnetico]'), function (b) {
     b.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
-      var r = b.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) * 0.22, dy = (e.clientY - (r.top + r.height / 2)) * 0.3;
+      /* no máximo 6 px para o lado e 4 px para cima ou para baixo, pela posição relativa do mouse: num botão largo, a conta pela
+         distância em pixels empurrava o botão por cima do vizinho */
+      var r = b.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2) * 6, dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2) * 4;
+      dx = Math.max(-6, Math.min(6, dx)); dy = Math.max(-4, Math.min(4, dy));
       b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
     });
     b.addEventListener('pointerleave', function () { b.style.transform = ''; });
