@@ -1,14 +1,22 @@
 /* Guarda o sistema no aparelho para abrir e preencher fichas sem internet.
    Os dados vão para o servidor pela fila do próprio app quando a conexão volta. */
-const VERSAO = 'mq-v476';
+const VERSAO = 'mq-v477';
 const ARQUIVOS = ['./', 'index.html', 'css/app.css', 'js/config.js', 'js/tudo.js', 'js/vendor/supabase-2.117.2.js', 'js/montado/resto.js',
   'assets/logo-claro.svg', 'assets/isotipo.svg', 'assets/mda/faixa_encontro.webp', 'assets/fontes/libertinus-sans-marca-700.woff2', 'assets/fontes/plus-jakarta-sans-latin-wght-normal.woff2', 'assets/fontes/cormorant-garamond-latin-700-normal.woff2', 'assets/icon-192.png', 'manifest.webmanifest'];
 const EXTERNOS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 // cada versão nova confere cada arquivo com o servidor ("no-cache": pergunta se mudou; se não mudou, não baixa de novo).
 // 13/10/2026: era "reload", que baixava tudo de novo logo no primeiro acesso (cerca de 600 KB a mais no 3G). Continua sem
 // o risco de guardar arquivo velho do cache do navegador, porque "no-cache" sempre confirma com o servidor.
+// 08/12/2026 (auditoria): as duas partes (tudo.js e resto.js) precisam ser da mesma montagem. Se a publicação ainda estava no meio
+// (o servidor entregou uma parte velha), baixa as duas de novo; se continuar misturado, esta versão não se instala agora e o
+// aparelho segue com a anterior, inteira, até a próxima tentativa (antes, ficava sem sistema até sair outra versão).
+const selo = t => { const m = /MQ\.PACOTE\s*(?:=|!==)\s*"([^"]+)"/.exec(t || ''); return m ? m[1] : ''; };
+const coerente = c => Promise.all(['js/tudo.js', 'js/montado/resto.js'].map(u => c.match(u).then(r => r ? r.text() : ''))).then(([a, b]) => selo(a) === selo(b));
+const instalar = (c, n) => coerente(c).then(ok => ok ? null : n > 0
+  ? Promise.all(['js/tudo.js', 'js/montado/resto.js'].map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error(u); return c.put(u, r); }))).then(() => instalar(c, n - 1))
+  : Promise.reject(new Error('as duas partes do sistema vieram de versões diferentes')));
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSAO)
-  .then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
+  .then(c => c.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'no-cache' }))).then(() => instalar(c, 2))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())
   // 80 (auditoria F5-10): o gerador de PDF (420 KB) fica guardado no aparelho logo depois de instalar, sem atrasar a abertura:
   // "Compartilhar PDF" passa a funcionar no campo sem sinal mesmo para quem nunca gerou PDF com internet
