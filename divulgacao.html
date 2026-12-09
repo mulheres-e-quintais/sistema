@@ -125,6 +125,9 @@ section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--
 .bloco .sub { color: var(--muted); font-size: 18px; max-width: 40em; }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
 @media (max-width: 960px) { .grade { grid-template-columns: repeat(2, 1fr); } }
+.grade.g4 { grid-template-columns: repeat(4, 1fr); }   /* 09/12/2026: blocos de 4 cartões: 4 numa linha no computador, 2 + 2 no tablet (com 3, sobrava um buraco no iPad) */
+@media (max-width: 1100px) { .grade.g4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .grade.g4 { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .grade { grid-template-columns: 1fr; } }
 
 /* cartões: brilho que segue o mouse, inclinação e resposta ao passar */
@@ -152,11 +155,12 @@ section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--
 .trilha li::before { content: counter(p); position: absolute; top: -17px; left: 0; width: 31px; height: 31px; background: var(--accent); color: var(--accent-ink); font-weight: 700; display: grid; place-items: center; }
 .trilha li b { display: block; font-size: 20px; margin: 10px 0 6px; }
 .trilha li span { color: var(--muted); font-size: 16px; }
-@media (max-width: 900px) { .trilha { grid-template-columns: 1fr; gap: 28px; margin-left: 18px; } .trilha li { border-top: 0; border-left: 3px solid var(--line); padding: 0 0 0 24px; } .trilha li::before { top: 0; left: -17px; } }
+@media (max-width: 900px) { .trilha { grid-template-columns: 1fr; gap: 28px; margin-left: 18px; } .trilha li { border-top: 0; border-left: 3px solid var(--line); padding: 0 0 0 24px; } .trilha li::before { top: 0; left: -17px; } .trilha li b { margin-top: 0; line-height: 31px; } }   /* 09/12/2026: o nome da etapa na altura do número */
 
 .faixa-cta { padding: 88px 0; background: var(--soft); text-align: center; }
 .faixa-cta h2 { max-width: 16em; margin-inline: auto; font-size: clamp(30px, 5vw, 48px); }
-.faixa-cta .acoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; width: 100%; max-width: 38rem; margin: 30px auto 0; }
+.faixa-cta .acoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; width: 100%; max-width: 41.5rem; margin: 30px auto 0; }   /* 09/12/2026: o mesmo tamanho dos botões do alto (a coluna do texto tem ~665 px no computador) */
+@media (max-width: 960px) { .faixa-cta .acoes { max-width: none; } }   /* no tablet e no celular, como os do alto: de borda a borda do texto, no mesmo lugar */
 .faixa-cta p { color: var(--muted); margin-top: 18px; }
 footer { padding: 40px 0 96px; background: var(--rod-bg); color: var(--rod-2); font-size: 15px; text-align: center; }
 footer .wrap { display: grid; gap: 22px; justify-items: center; }
@@ -189,10 +193,14 @@ footer .fd span:first-child { color: var(--rod-ink); font-size: 15px; }
 
 /* a marca do projeto no rodapé, como no sistema */
 footer b { font-family: var(--marca); }
+/* 09/12/2026: o projeto e o ministério vão com a marca (quem é); à direita ficam as instituições e a LGPD, e as duas colunas têm a mesma altura */
+footer .fm { display: grid; gap: 6px; justify-items: center; }
+footer .fm .fp { font-size: 14px; line-height: 1.5; max-width: 46ch; }
 /* tablet e tela larga (iPad em pé incluído): marca à esquerda e as instituições à direita, alinhados pela esquerda (centralizado ficava solto no meio da faixa) */
 @media (min-width: 700px) {
   footer { text-align: left; padding: 44px 0 96px; }   /* embaixo, espaço para o botão Topo não ficar por cima do texto */
-  footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 48px; justify-items: stretch; align-items: start; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; justify-items: stretch; align-items: start; }
+  footer .fm { justify-items: start; }
   footer .fd { max-width: none; justify-items: start; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.18); }
 }
 
@@ -293,10 +301,11 @@ footer b { font-family: var(--marca); }
     <div class="wrap">
       <p class="eyebrow rev">Equipe de campo</p>
       <h2 class="rev">Registrar rápido e sem refazer.</h2>
-      <div class="grade">
+      <div class="grade g4">
         <article class="cartao rev" data-tilt><h3>Agenda das visitas</h3><p>O que está marcado, o que está atrasado e o que falta registrar.</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.06s"><h3>Ajuda de custo pelo sistema</h3><p>Pedido, aval da coordenação técnica e pagamento, sem papel.</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.12s"><h3>Curso FIC</h3><p>Encontros, presença e horas de formação de cada turma.</p></article>
+        <article class="cartao rev" data-tilt style="--atraso:.18s"><h3>Cadastro pelo link</h3><p>A própria pessoa preenche o cadastro e anexa o termo pelo celular.</p></article>
       </div>
       <p class="sub rev" style="margin-top:28px"><b>Consentimento primeiro.</b> A ficha só é salva com o termo assinado, e a foto só aparece para fora com a autorização de imagem.</p>
     </div>
@@ -306,10 +315,11 @@ footer b { font-family: var(--marca); }
     <div class="wrap">
       <p class="eyebrow rev">Gestão do projeto</p>
       <h2 class="rev">Metas, equipe e pagamentos num lugar só.</h2>
-      <div class="grade">
+      <div class="grade g4">
         <article class="cartao rev" data-tilt><span class="n">01</span><h3>Metas do plano de trabalho</h3><p>Calculadas pelos registros, com o cronograma e o que pede atenção.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.06s"><span class="n">02</span><h3>Execução financeira</h3><p>Bolsas, ajudas de custo, passagens e eventos, do pedido ao pagamento.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.12s"><span class="n">03</span><h3>Relatório pronto</h3><p>Texto e quadros do período em Word ou PDF, com as fotos.</p></article>
+        <article class="cartao rev" data-tilt style="--atraso:.06s"><span class="n">02</span><h3>Equipe e habilitação</h3><p>Vagas por estado, termos, documentos e quem está habilitada para receber.</p></article>
+        <article class="cartao rev" data-tilt style="--atraso:.12s"><span class="n">03</span><h3>Execução financeira</h3><p>Bolsas, ajudas de custo, passagens e eventos, do pedido ao pagamento.</p></article>
+        <article class="cartao rev" data-tilt style="--atraso:.18s"><span class="n">04</span><h3>Relatório pronto</h3><p>Texto e quadros do período em Word ou PDF, com as fotos.</p></article>
       </div>
     </div>
   </section>
@@ -318,10 +328,11 @@ footer b { font-family: var(--marca); }
     <div class="wrap">
       <p class="eyebrow rev">Parceiros e ministério</p>
       <h2 class="rev">Acompanhamento transparente, sem expor ninguém.</h2>
-      <div class="grade">
+      <div class="grade g4">
         <article class="cartao rev" data-tilt><h3>Resultados ao vivo</h3><p>Quintais produzindo, visitas, formação e o antes e depois das famílias.</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.06s"><h3>Proteção de dados (LGPD)</h3><p>O nome da mulher não sai da equipe. Município com menos de três quintais aparece como "menos de 3".</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.12s"><h3>Cada perfil vê só o que precisa</h3><p>Coordenação, bolsistas, agentes, professores, MDA e MPA, cada um com o seu painel.</p></article>
+        <article class="cartao rev" data-tilt style="--atraso:.18s"><h3>Vitrine pública</h3><p>Mapa por município e fotos dos quintais, aberto a qualquer pessoa, sem nome de ninguém.</p></article>
       </div>
     </div>
   </section>
@@ -340,8 +351,8 @@ footer b { font-family: var(--marca); }
 
 <footer>
   <div class="wrap">
-    <div><b>Mulheres &amp; Quintais</b>Quintais Produtivos para Mulheres Rurais</div>
-    <div class="fd"><span>IFRN Campus Apodi · MPA · FUNCERN · MDA</span><span>Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar, Subsecretaria de Mulheres Rurais</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
+    <div class="fm"><b>Mulheres &amp; Quintais</b><span>Quintais Produtivos para Mulheres Rurais</span><span class="fp">Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar, Subsecretaria de Mulheres Rurais</span></div>
+    <div class="fd"><span>IFRN Campus Apodi · MPA · FUNCERN · MDA</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
   </div>
 </footer>
 
