@@ -14,15 +14,15 @@
 <style>
 @font-face { font-family: "Libertinus Sans"; font-weight: 400; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-400.woff2) format("woff2"); }
 @font-face { font-family: "Libertinus Sans"; font-weight: 600 700; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-700.woff2) format("woff2"); }
-:root { --bg: #FAF7F1; --surface: #FFFFFF; --ink: #2E1D12; --ink-2: #5A4636; --line: #E3D7C9; --marrom: #452B1A; --marrom-ink: #FFFFFF; --terra: #A44934; --foco: #1F5FBF; --marca: "Libertinus Sans", Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-@media (prefers-color-scheme: dark) { :root { --bg: #1C140E; --surface: #2A1E16; --ink: #F6EDE4; --ink-2: #D6C6B6; --line: #4A3A2E; --marrom: #E8C9A8; --marrom-ink: #2A1A10; --foco: #8AB4FF; } }
+:root { --bg: #F3ECE3; --surface: #FFFFFF; --ink: #2E1D12; --ink-2: #664A3C; --line: #D2BFA9; --marrom: #452B1A; --marrom-ink: #FFFFFF; --terra: #A44934; --foco: #452B1A; --barra: #2E1D12; --barra-ink: #F6EDE4; --marca: "Libertinus Sans", Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16110E; --surface: #211915; --ink: #F6EDE4; --ink-2: #C6AB8B; --line: #4E3D33; --marrom: #EC8D72; --marrom-ink: #16110E; --foco: #EC8D72; --barra: #0E0A08; --barra-ink: #F6EDE4; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
 a { color: inherit; }
 .ap { max-width: 1180px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; min-height: 100vh; }
 .marca { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
-.marca img { width: 48px; height: 48px; border-radius: 12px; background: #452B1A; padding: 6px; }
+.marca img { width: 48px; height: 48px; border-radius: 12px; background: var(--barra); padding: 6px; }
 .marca b { display: block; font: 700 22px/1.1 var(--marca); }
 .marca small { color: var(--ink-2); font-size: 13px; }
 .olho { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 8px; }
@@ -40,10 +40,10 @@ legend { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 
 .op button:focus-visible, .abrir:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 .abrir { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; font-weight: 600; }
 .nota { margin: 18px 0 0; font-size: 13px; color: var(--ink-2); max-width: 34em; }
-.cel { position: relative; width: 390px; height: 800px; padding: 14px; border-radius: 52px; background: #1A120C; box-shadow: 0 30px 60px -30px rgb(46 29 18 / .55); }
-.cel::before { content: ""; position: absolute; top: 22px; left: 50%; width: 96px; height: 24px; margin-left: -48px; border-radius: 999px; background: #000; z-index: 2; }
+.cel { position: relative; width: 390px; height: 800px; padding: 14px; border-radius: 52px; background: var(--barra); box-shadow: 0 30px 60px -30px rgb(46 29 18 / .55); }
+.cel::before { content: ""; position: absolute; top: 22px; left: 50%; width: 96px; height: 24px; margin-left: -48px; border-radius: 999px; background: black; z-index: 2; }
 .tela { width: 362px; height: 772px; border-radius: 40px; overflow: hidden; background: var(--bg); position: relative; }
-.tela iframe { width: 100%; height: 100%; border: 0; display: block; padding-top: 34px; background: #2E1D12; }
+.tela iframe { width: 100%; height: 100%; border: 0; display: block; padding-top: 34px; background: var(--barra); }
 .carr { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--ink-2); font-size: 14px; }
 .carr[hidden] { display: none; }
 @media (max-width: 900px) {

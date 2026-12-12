@@ -15,39 +15,39 @@
 <style>
 @font-face { font-family: "Libertinus Sans"; font-weight: 700; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-700.woff2) format("woff2"); }
 :root {
-  --bg: #F3ECE3; --surface: #ffffff; --line: #E3D7C9; --ink: #2E1D12; --muted: #5A4636;
-  --accent: #452B1A; --accent-ink: #ffffff; --soft: #EADFD2; --terra: #A44934; --ok: #276B3A; --foco: #1F5FBF;
+  --bg: #F3ECE3; --surface: #FFFFFF; --line: #D2BFA9; --ink: #2E1D12; --muted: #664A3C;
+  --accent: #452B1A; --accent-ink: #FFFFFF; --soft: #F1E8DE; --terra: #A44934; --ok: #2F5A26; --foco: #452B1A;
   --glow: rgba(164, 73, 52, 0.14);
   --rod-bg: #2E1D12; --rod-ink: #F6EDE4; --rod-2: #DAC9B5;
   --marca: "Libertinus Sans", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #16110E; --surface: #241B15; --line: #4A3A2E; --ink: #F6EDE4; --muted: #D6C6B6;
-    --accent: #E8C9A8; --accent-ink: #2A1A10; --soft: #2E231B; --terra: #EC8D72; --ok: #8FD3A0; --foco: #8AB4FF;
+    --bg: #16110E; --surface: #211915; --line: #4E3D33; --ink: #F6EDE4; --muted: #C6AB8B;
+    --accent: #EC8D72; --accent-ink: #16110E; --soft: #2A201B; --terra: #EC8D72; --ok: #BFE0A6; --foco: #EC8D72;
     --glow: rgba(236, 141, 114, 0.16);
-    --rod-bg: #0F0B08; --rod-ink: #F6EDE4; --rod-2: #C6AB8B;
+    --rod-bg: #0E0A08; --rod-ink: #F6EDE4; --rod-2: #C6AB8B;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-    --bg: #16110E; --surface: #241B15; --line: #4A3A2E; --ink: #F6EDE4; --muted: #D6C6B6;
-    --accent: #E8C9A8; --accent-ink: #2A1A10; --soft: #2E231B; --terra: #EC8D72; --ok: #8FD3A0; --foco: #8AB4FF;
+    --bg: #16110E; --surface: #211915; --line: #4E3D33; --ink: #F6EDE4; --muted: #C6AB8B;
+    --accent: #EC8D72; --accent-ink: #16110E; --soft: #2A201B; --terra: #EC8D72; --ok: #BFE0A6; --foco: #EC8D72;
     --glow: rgba(236, 141, 114, 0.16);
-    --rod-bg: #0F0B08; --rod-ink: #F6EDE4; --rod-2: #C6AB8B;
+    --rod-bg: #0E0A08; --rod-ink: #F6EDE4; --rod-2: #C6AB8B;
   color-scheme: dark;
 }
 :root[data-contraste] {   /* alto contraste do eMAG, como no sistema: fundo preto, letra branca, links e botões em amarelo, foco ciano */
-  --bg: #000000; --surface: #000000; --line: #ffffff; --ink: #ffffff; --muted: #ffffff;
-  --accent: #FFFF00; --accent-ink: #000000; --soft: #000000; --terra: #FFFF00; --ok: #FFFF00; --foco: #00FFFF;
-  --glow: transparent; --rod-bg: #000000; --rod-ink: #ffffff; --rod-2: #ffffff; color-scheme: dark;
+  --bg: #000000; --surface: #000000; --line: #FFFFFF; --ink: #FFFFFF; --muted: #F0F0F0;
+  --accent: #FFFF00; --accent-ink: #000000; --soft: #141414; --terra: #FFFF00; --ok: #7DFFC0; --foco: #FFFF00;
+  --glow: transparent; --rod-bg: #000000; --rod-ink: #FFFFFF; --rod-2: #FFFFFF; color-scheme: dark;
 }
 :root[data-contraste] a:not(.btn):not(.ba) { text-decoration: underline; }
-:root[data-contraste] .numeros { background: #000000; color: #ffffff; border-block: 2px solid #ffffff; }
-:root[data-contraste] .cartao, :root[data-contraste] .dd-l { border-color: #ffffff; }
-:root[data-contraste] footer { border-top: 2px solid #ffffff; }
-:root[data-contraste] .topo { background: #000000; backdrop-filter: none; border-bottom: 2px solid #ffffff; }
-:root[data-contraste] .hero { background: #000000; }
+:root[data-contraste] .numeros { background: var(--bg); color: var(--ink); border-block: 2px solid var(--line); }
+:root[data-contraste] .cartao, :root[data-contraste] .dd-l { border-color: var(--line); }
+:root[data-contraste] footer { border-top: 2px solid var(--line); }
+:root[data-contraste] .topo { background: var(--bg); backdrop-filter: none; border-bottom: 2px solid var(--line); }
+:root[data-contraste] .hero { background: var(--bg); }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -64,12 +64,12 @@ a { color: var(--accent); }
 .barra-acess:focus-within { transform: none; }
 .barra-acess ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .barra-acess .ba { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border: 2px solid var(--rod-ink); border-radius: 8px; background: transparent; color: var(--rod-ink); font: inherit; font-size: 15px; text-decoration: none; cursor: pointer; }
-.barra-acess .ba:focus-visible { outline-color: #8AB4FF; }
+.barra-acess .ba:focus-visible { outline-color: var(--rod-ink); }
 .barra-acess kbd { font: inherit; font-size: 13px; font-weight: 700; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; }
 .barra-acess .ba-c { margin-left: auto; }
 .rod-acess { margin-top: 10px; }
 .rod-acess button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--rod-2); border-radius: 8px; background: transparent; color: var(--rod-ink); font: inherit; font-size: 14px; cursor: pointer; }
-.rod-acess button:focus-visible { outline-color: #8AB4FF; }
+.rod-acess button:focus-visible { outline-color: var(--rod-ink); }
 main:focus, footer:focus, nav:focus { outline: none; }
 
 /* menu fixo no alto */
@@ -137,7 +137,7 @@ main:focus, footer:focus, nav:focus { outline: none; }
 @media (max-width: 820px) { .hero { padding: 40px 0 32px; } .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; } .hero h1 { overflow-wrap: break-word; } .foto img { max-height: 340px; } }
 
 /* números */
-.numeros { background: #452B1A; color: #ffffff; padding: 36px 0; }
+.numeros { background: var(--accent); color: var(--accent-ink); padding: 36px 0; }
 .numeros ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .numeros b { display: block; font-size: clamp(36px, 5vw, 56px); line-height: 1; }
 .numeros li { text-align: center; }
@@ -159,7 +159,7 @@ section.bloco.fundo { background: var(--surface); border-block: 1px solid var(--
 /* telas do sistema em molduras de celular */
 .telas { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 44px; margin: 56px 0 0; padding: 0; list-style: none; }
 .tela { margin: 0; width: min(260px, 100%); min-width: 0; }
-.celular { position: relative; border: 9px solid #2E1D12; border-radius: 34px; background: #2E1D12; overflow: hidden; aspect-ratio: 390 / 844; outline: 1px solid var(--line); box-shadow: 0 28px 56px -18px rgba(24, 36, 28, .38); }
+.celular { position: relative; border: 9px solid var(--rod-bg); border-radius: 34px; background: var(--rod-bg); overflow: hidden; aspect-ratio: 390 / 844; outline: 1px solid var(--line); box-shadow: 0 28px 56px -18px rgba(24, 36, 28, .38); }
 .celular img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; }
 .tela figcaption { margin-top: 16px; font-size: 15px; color: var(--muted); text-align: center; }
 .tela figcaption b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 2px; }
