@@ -14,37 +14,40 @@
 <style>
 @font-face { font-family: "Libertinus Sans"; font-weight: 400; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-400.woff2) format("woff2"); }
 @font-face { font-family: "Libertinus Sans"; font-weight: 600 700; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-700.woff2) format("woff2"); }
-:root { --bg: #F3ECE3; --surface: #FFFFFF; --ink: #2E1D12; --ink-2: #664A3C; --line: #D2BFA9; --marrom: #452B1A; --marrom-ink: #FFFFFF; --terra: #A44934; --foco: #452B1A; --barra: #2E1D12; --barra-ink: #F6EDE4; --marca: "Libertinus Sans", system-ui, sans-serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
-@media (prefers-color-scheme: dark) { :root { --bg: #16110E; --surface: #211915; --ink: #F6EDE4; --ink-2: #C6AB8B; --line: #4E3D33; --marrom: #EC8D72; --marrom-ink: #16110E; --foco: #EC8D72; --barra: #0E0A08; --barra-ink: #F6EDE4; } }
+:root { --ap-terra: #2A1A10; --ap-terra-2: #3A2618; --ap-terra-3: #5A3D2A; --ap-creme: #F6EDE4; --ap-creme-2: #E2D2C0; --ap-apagado: #C4AB93; --ap-terracota: #E8836A; --ap-flor: #F2A68E; --ap-miolo: #F2C94C; --ap-linha: rgba(246, 237, 228, .18); --ap-foco: #F2C94C;
+  --marca: "Libertinus Sans", system-ui, sans-serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; color-scheme: dark; }
+/* 13/12/2026 (D-77): fundo escuro, como a página de divulgação e a tela de entrada, nos modos claro e escuro */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+body { margin: 0; background: radial-gradient(ellipse 50% 60% at 78% 50%, color-mix(in srgb, var(--ap-terracota) 16%, transparent), transparent 70%), var(--ap-terra); color: var(--ap-creme); font: 15px/1.5 var(--sans); min-height: 100vh; }
+.grad { background: linear-gradient(92deg, var(--ap-terracota), var(--ap-flor) 50%, var(--ap-miolo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 a { color: inherit; }
 .ap { max-width: 1180px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; min-height: 100vh; }
 .marca { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
-.marca img { width: 48px; height: 48px; border-radius: 12px; background: var(--barra); padding: 6px; }
+.marca img { width: 48px; height: 48px; border-radius: 2px; border: 1px solid var(--ap-linha); background: var(--ap-terra-2); padding: 6px; }
 .marca b { display: block; font: 700 22px/1.1 var(--marca); }
-.marca small { color: var(--ink-2); font-size: 13px; }
-.olho { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 8px; }
-.olho::before { content: ""; width: 24px; height: 2px; background: var(--terra); }
-h1 { margin: 0 0 14px; font-size: clamp(30px, 3.8vw, 42px); line-height: 1.1; letter-spacing: -.01em; }
-.lead { margin: 0 0 22px; max-width: 34em; color: var(--ink-2); font-size: 16px; }
+.marca small { color: var(--ap-creme-2); font-size: 13px; }
+.olho { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ap-apagado); margin: 0 0 8px; }
+.olho::before { content: ""; width: 24px; height: 2px; background: var(--ap-terracota); }
+h1 { margin: 0 0 14px; font-size: clamp(30px, 3.8vw, 42px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.lead { margin: 0 0 22px; max-width: 34em; color: var(--ap-creme-2); font-size: 16px; }
 .lista { margin: 0 0 26px; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 34em; }
 .lista li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; }
-.lista svg { margin-top: 2px; color: var(--terra); }
+.lista svg { margin-top: 2px; color: var(--ap-terracota); }
 fieldset { border: 0; margin: 0 0 16px; padding: 0; }
-legend { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
+legend { font-size: 13px; font-weight: 600; color: var(--ap-creme-2); margin-bottom: 8px; }
 .op { display: flex; flex-wrap: wrap; gap: 8px; }
-.op button { font: 600 14px/1 var(--sans); min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.op button[aria-pressed="true"] { background: var(--marrom); border-color: var(--marrom); color: var(--marrom-ink); }
-.op button:focus-visible, .abrir:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.op button { font: 600 14px/1 var(--sans); min-height: 40px; padding: 0 14px; border-radius: 2px; border: 1px solid var(--ap-linha); background: transparent; color: var(--ap-creme); cursor: pointer; }
+.op button[aria-pressed="true"] { background: var(--ap-terracota); border-color: var(--ap-terracota); color: var(--ap-terra); }
+.op button:focus-visible, .abrir:focus-visible { outline: 3px solid var(--ap-foco); outline-offset: 2px; }
 .abrir { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; font-weight: 600; }
-.nota { margin: 18px 0 0; font-size: 13px; color: var(--ink-2); max-width: 34em; }
-.cel { position: relative; width: 390px; height: 800px; padding: 14px; border-radius: 52px; background: var(--barra); box-shadow: 0 30px 60px -30px rgb(46 29 18 / .55); }
-.cel::before { content: ""; position: absolute; top: 22px; left: 50%; width: 96px; height: 24px; margin-left: -48px; border-radius: 999px; background: black; z-index: 2; }
-.tela { width: 362px; height: 772px; border-radius: 40px; overflow: hidden; background: var(--bg); position: relative; }
-.tela iframe { width: 100%; height: 100%; border: 0; display: block; padding-top: 34px; background: var(--barra); }
-.carr { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--ink-2); font-size: 14px; }
+.nota { margin: 18px 0 0; font-size: 13px; color: var(--ap-creme-2); max-width: 34em; }
+.cel { position: relative; width: 390px; height: 800px; padding: 14px; border-radius: 52px; background: var(--ap-terra-2); border: 1px solid var(--ap-linha); box-shadow: 0 40px 80px -24px color-mix(in srgb, var(--ap-terracota) 35%, transparent); }
+.cel::before { content: ""; position: absolute; top: 22px; left: 50%; width: 96px; height: 24px; margin-left: -48px; border-radius: 999px; background: var(--ap-terra); z-index: 2; }
+.tela { width: 362px; height: 772px; border-radius: 40px; overflow: hidden; background: var(--ap-terra); position: relative; }
+.tela iframe { width: 100%; height: 100%; border: 0; display: block; padding-top: 34px; background: var(--ap-terra-2); }
+.carr { position: absolute; inset: 0; display: grid; place-items: center; background: var(--ap-terra); color: var(--ap-creme-2); font-size: 14px; }
 .carr[hidden] { display: none; }
 @media (max-width: 900px) {
   .ap { grid-template-columns: minmax(0, 1fr); gap: 28px; min-height: 0; }
@@ -53,7 +56,7 @@ legend { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 
 @media (max-width: 430px) {
   .cel { width: 100%; height: 78vh; padding: 0; border-radius: 16px; box-shadow: none; }
   .cel::before { display: none; }
-  .tela { width: 100%; height: 100%; border-radius: 16px; border: 1px solid var(--line); }
+  .tela { width: 100%; height: 100%; border-radius: 16px; border: 1px solid var(--ap-linha); }
   .tela iframe { padding-top: 0; }
 }
 @media (prefers-reduced-motion: no-preference) { .op button { transition: background .15s, color .15s; } }
@@ -64,7 +67,7 @@ legend { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 
   <section aria-labelledby="t">
     <div class="marca"><img src="assets/isotipo.svg" alt="" width="48" height="48"><span><b>Mulheres &amp; Quintais</b><small>Quintais Produtivos para Mulheres Rurais</small></span></div>
     <p class="olho">O sistema no celular · simulação</p>
-    <h1 id="t">O mesmo sistema, no bolso de quem vai a campo.</h1>
+    <h1 id="t">O mesmo sistema, <span class="grad">no bolso de quem vai a campo.</span></h1>
     <p class="lead">Ao lado está o sistema do projeto como ele abre no celular, com dados inventados. Escolha o perfil e mexa à vontade: nada vai para o banco do projeto.</p>
     <ul class="lista">
       <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ficha de indicação, diagnóstico e plano do quintal, visitas e avaliação no mesmo lugar, com foto e ponto no mapa.</span></li>
