@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-19PNWlUV87IW2DaRX4AJFUjZTXJTDyMlyA9mTd14SdM='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2E1D12">
 <link rel="icon" href="assets/icon-192.png">
@@ -12,10 +12,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mulheres &amp; Quintais</title>
 <meta name="description" content="Quintais produtivos agroecológicos de mulheres rurais em cinco estados do Nordeste, e o sistema que acompanha cada etapa, do campo ao relatório.">
-<!-- 08/12/2026: página pública de divulgação. 13/12/2026 (pedido do Diretor-Geral: "cinematográfica e futurista"): fundo escuro da paleta
-     Quintal (os tokens do modo apresentação, --ap-*), abertura com o mapa de pontos dos 5 estados (contorno real dos municípios) e os 29
-     municípios do projeto acesos. Fonte: este modelo; node ferramentas/divulgacao/site/montar.js põe as telas e o mapa e
-     node ferramentas/divulgacao/site/levar.js leva para a raiz como divulgacao.html. -->
 <style>
 @font-face { font-family: "Libertinus Sans"; font-weight: 700; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-700.woff2) format("woff2"); }
 :root {
@@ -33,10 +29,6 @@
     --ap-terracota: #E8836A; --ap-flor: #F2A68E; --ap-folha: #9CCB76; --ap-miolo: #F2C94C; --ap-linha: rgba(246, 237, 228, .18); --ap-foco: #F2C94C;
     color-scheme: dark;
   }
-}
-  --ap-terra: #000000; --ap-terra-2: #1A1A1A; --ap-terra-3: #FFFFFF; --ap-creme: #FFFFFF; --ap-creme-2: #FFFFFF; --ap-apagado: #FFFFFF;
-  --ap-terracota: #FFFF00; --ap-flor: #FFFF00; --ap-folha: #00FFFF; --ap-miolo: #FFFFFF; --ap-linha: #FFFFFF; --ap-foco: #00FFFF;
-  --glow: transparent; --vidro: var(--ap-terra);
 }
 
 * { box-sizing: border-box; }
@@ -79,8 +71,9 @@ main:focus, footer:focus, nav:focus { outline: none; }
 .menu a.btn:hover { background: transparent; color: var(--ap-terracota); }
 .menu a.btn::after { display: none; }
 .dd { position: relative; }
-.dd-l { position: absolute; top: calc(100% + 8px); right: 0; min-width: 240px; background: var(--ap-terra-2); border: 1px solid var(--ap-linha); padding: 6px; opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; box-shadow: 0 24px 48px -12px color-mix(in srgb, var(--ap-terra) 80%, transparent); }
+.dd-l { position: absolute; top: calc(100% + 8px); right: 0; max-width: calc(100vw - 32px); min-width: 240px; background: var(--ap-terra-2); border: 1px solid var(--ap-linha); padding: 6px; opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; box-shadow: 0 24px 48px -12px color-mix(in srgb, var(--ap-terra) 80%, transparent); }
 .dd.aberto .dd-l { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+@media (max-width: 820px) { .dd { position: static; } .dd-l { left: 16px; right: 16px; top: 100%; min-width: 0; max-width: none; } }   /* no celular a lista ocupa a largura da tela, sem sair pela esquerda (auditoria de 14/12/2026) */
 .dd-l a { display: block; padding: 10px 12px; }
 .dd-l a::after { display: none; }
 .dd-l a:hover { background: var(--ap-terra-3); }
@@ -110,7 +103,7 @@ main:focus, footer:focus, nav:focus { outline: none; }
 .hero h1 { font-size: clamp(28px, 7.6cqi, 66px); line-height: 1.04; letter-spacing: -.035em; margin: 22px 0 26px; }
 .hero h1 .l { display: block; overflow: hidden; padding-bottom: .08em; }
 .hero h1 .i { display: block; }
-@media (min-width: 640px) { .hero h1 .l { white-space: nowrap; } }
+/* 14/12/2026 (auditoria, WCAG 1.4.12): a linha do título quebra se não couber (era nowrap e o fim sumia com espaçamento de texto aumentado) */
 .hero .lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--ap-creme-2); max-width: 32em; }
 .hero .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 @media (max-width: 520px) { .hero .acoes .btn { flex: 1 1 100%; } }
@@ -141,12 +134,12 @@ main:focus, footer:focus, nav:focus { outline: none; }
 
 /* números */
 .num { border-block: 1px solid var(--ap-linha); background: var(--ap-terra); }
-.num ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.num ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .num li { padding: 34px 24px; border-left: 1px solid var(--ap-linha); }
 .num li:first-child { border-left: 0; }
-.num b { display: block; font-size: clamp(40px, 5vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.num b { display: block; font-size: clamp(34px, 5vw, 64px); overflow-wrap: anywhere; line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .num span { display: block; margin-top: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ap-apagado); }
-@media (max-width: 720px) { .num ul { grid-template-columns: repeat(2, 1fr); } .num li:nth-child(3) { border-left: 0; } .num li:nth-child(n+3) { border-top: 1px solid var(--ap-linha); } .num li { padding: 26px 16px; } }
+@media (max-width: 720px) { .num ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .num li:nth-child(3) { border-left: 0; } .num li:nth-child(n+3) { border-top: 1px solid var(--ap-linha); } .num li { padding: 26px 16px; } }
 
 /* capítulos */
 section.bloco { position: relative; padding: 112px 0; overflow: hidden; }
@@ -237,14 +230,15 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
 .js.calmo .hero h1 .i { animation: sobe 1s cubic-bezier(.2, .7, .1, 1) both; }
 .js.calmo .hero h1 .l + .l .i { animation-delay: .14s; }
 .js.calmo .hero .palco { animation: surge 1.6s ease .2s both; }
-.js.calmo .rolar::after { animation: desce 2.2s ease-in-out infinite; }
+.js.calmo .rolar::after { animation: desce 2.2s ease-in-out 2; }
 .js .rev { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .1, 1); transition-delay: var(--atraso, 0s); }
 .js .rev.vis { opacity: 1; transform: none; }
 .js .rev.feito { transition: background .25s, transform .15s; transition-delay: 0s; }
 
 /* voltar ao topo */
 .topo-btn { position: fixed; right: 18px; bottom: 18px; z-index: 60; min-width: 48px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--ap-terracota); border-radius: 2px; background: var(--ap-terracota); color: var(--ap-terra); font: inherit; font-weight: 600; cursor: pointer; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s, background .15s, color .15s; }
-.topo-btn.mostra { opacity: 1; transform: none; pointer-events: auto; }
+.topo-btn { visibility: hidden; }
+.topo-btn.mostra { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
 .topo-btn:hover { background: var(--ap-terra); color: var(--ap-terracota); }
 
 /* mira que acompanha o mouse (o cursor do sistema continua visível) */
@@ -318,7 +312,7 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
         <li class="rev"><b class="grad" data-conta="200">200</b><span>quintais produtivos</span></li>
         <li class="rev" style="--atraso:.08s"><b class="grad" data-conta="5">5</b><span>estados</span></li>
         <li class="rev" style="--atraso:.16s"><b class="grad" data-conta="29">29</b><span>municípios</span></li>
-        <li class="rev" style="--atraso:.24s"><b class="grad" data-conta="800">800</b><span>visitas técnicas</span></li>
+        <li class="rev" style="--atraso:.24s"><b class="grad" data-conta="1000">1.000</b><span>visitas técnicas</span></li>
       </ul>
     </div>
   </section>
@@ -334,7 +328,7 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
         <article class="cartao rev" data-tilt style="--atraso:.06s"><span class="n">02</span><h3>Modo sol</h3><p>Letra maior e mais escura para ler ao ar livre.</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.12s"><span class="n">03</span><h3>Fale em vez de digitar</h3><p>Ditado por voz nos campos de texto.</p></article>
         <article class="cartao rev" data-tilt><span class="n">04</span><h3>Placa com QR code</h3><p>Cada quintal tem a sua página, com a etapa e as visitas, sem o nome de ninguém.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.06s"><span class="n">05</span><h3>Antes e depois</h3><p>Fotos do mesmo quintal no começo e no fim, só com a autorização da família.</p></article>
+        <article class="cartao rev" data-tilt style="--atraso:.06s"><span class="n">05</span><h3>Antes e depois</h3><p>Fotos do mesmo quintal no começo e no fim, só com a autorização dela.</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.12s"><span class="n">06</span><h3>Avisos no aparelho</h3><p>Visitas, prazos e respostas chegam como notificação.</p></article>
       </div>
     </div>
@@ -399,8 +393,8 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
       <h2 class="rev">Transparência, sem expor ninguém.</h2>
       <div class="grade g4">
         <article class="cartao rev" data-tilt><h3>Resultados ao vivo</h3><p>Quintais produzindo, visitas, formação e o antes e depois das famílias.</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.06s"><h3>Proteção de dados</h3><p>O nome da mulher não sai da equipe. Município com menos de três quintais aparece como "menos de 3".</p></article>
-        <article class="cartao rev" data-tilt style="--atraso:.12s"><h3>Cada perfil, o seu painel</h3><p>Coordenação, bolsistas, agentes, professores, MDA e MPA.</p></article>
+        <article class="cartao rev" data-tilt style="--atraso:.06s"><h3>Proteção de dados</h3><p>O nome da mulher não sai da equipe. Município com 1 ou 2 mulheres não mostra o número.</p></article>
+        <article class="cartao rev" data-tilt style="--atraso:.12s"><h3>Cada perfil, o seu painel</h3><p>Coordenação, bolsistas, agentes, professores, auxiliar administrativo, MDA e MPA.</p></article>
         <article class="cartao rev" data-tilt style="--atraso:.18s"><h3>Vitrine pública</h3><p>Mapa por município e fotos dos quintais, aberto a todos, sem nome de ninguém.</p></article>
       </div>
     </div>
@@ -429,6 +423,7 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
       <a href="simulacao.html">Experimentar sem cadastro</a>
       <a href="#campo">O que o sistema faz</a>
       <a href="#inicio">Voltar ao início</a>
+      <a href="./#acessibilidade">Acessibilidade</a>
     </nav>
   </div>
 </footer>
@@ -439,13 +434,14 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
 <script>
 (function () {
   var raiz = document.documentElement;
+  try { if (window.top !== window.self) { var mesmo = false; try { mesmo = window.top.location.origin === window.location.origin; } catch (e) {} if (!mesmo) { raiz.style.visibility = 'hidden'; try { window.top.location = window.location.href; } catch (e) {} } } } catch (e) {}   /* não abre dentro de site de terceiros */
   raiz.classList.add('js');
   var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var calmo = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calmo) raiz.classList.add('calmo');
   var enfeite = fino && calmo; /* magnético, brilho, inclinação e mira só com mouse e sem "reduzir movimento" */
 
-  /* 09/12/2026: atalhos do eMAG como no sistema (Alt+1, Alt+2, Alt+4); o alto contraste saiu da página em 14/12/2026, a pedido do Diretor-Geral */
+  /* 09/12/2026: atalhos do eMAG como no sistema (Alt+1, Alt+2, Alt+4); o alto contraste saiu da página em 14/12/2026 (decisão da coordenação) */
   function irPara(id) { var a = document.getElementById(id); if (!a) return; a.scrollIntoView({ block: 'start' }); a.focus({ preventScroll: true }); }
   [].slice.call(document.querySelectorAll('.barra-acess a[href^="#"]')).forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); irPara(a.getAttribute('href').slice(1)); });
@@ -463,13 +459,14 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
     var d; try { d = JSON.parse(atob(cv.getAttribute('data-mapa').replace('base64,', ''))); } catch (e) { return null; }
     var g = atob(d.g), W = d.w, H = d.h, pts = [], col = [];
     function em(i, j) { return i < 0 || j < 0 || i >= W || j >= H ? 0 : g.charCodeAt(j * W + i); }
-    /* ponto de contorno: algum vizinho é de outro estado ou fica fora do mapa (14/12/2026: contornos em destaque, pedido do Diretor-Geral) */
+    /* ponto de contorno: algum vizinho é de outro estado ou fica fora do mapa (14/12/2026: contornos em destaque) */
     for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) { var k = em(i, j); if (k) { pts.push([i, j, k, em(i - 1, j) !== k || em(i + 1, j) !== k || em(i, j - 1) !== k || em(i, j + 1) !== k]); (col[i] = col[i] || []).push(pts.length - 1); } }
     var ctx = cv.getContext('2d'), base = document.createElement('canvas'), bctx = base.getContext('2d');
     var esc = 1, ox = 0, oy = 0, dpr = 1, cor = {}, visivel = true, rodando = false, t0 = 0, quadro = 0;
     var UFS = ['', 'AL', 'BA', 'PE', 'PI', 'SE'];
     function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim(); }
-    function parado() { return !calmo; }
+    var fim = 0;   /* a animação dura até 5 s e para no quadro inteiro (WCAG 2.2.2, auditoria de 14/12/2026) */
+    function parado() { return !calmo || (fim && Date.now() > fim); }
     function px(i) { return ox + (i + 0.5) * esc; }
     function py(j) { return oy + (j + 0.5) * esc; }
     function medir() {
@@ -533,7 +530,7 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
       desenhar(t - t0);
       if (visivel && !document.hidden && !parado()) quadro = requestAnimationFrame(laco); else rodando = false;
     }
-    function ligar() { if (rodando || parado()) { if (parado()) desenhar(0); return; } rodando = true; quadro = requestAnimationFrame(laco); }
+    function ligar() { if (rodando || parado()) { if (parado()) desenhar(0); return; } rodando = true; if (!fim) { fim = Date.now() + 5000; setTimeout(function () { cancelAnimationFrame(quadro); rodando = false; desenhar(0); }, 5050); } quadro = requestAnimationFrame(laco); }
     function refazer() { cancelAnimationFrame(quadro); rodando = false; medir(); t0 = parado() ? 0 : t0; ligar(); }
     medir(); ligar();
     if ('ResizeObserver' in window) new ResizeObserver(function () { refazer(); }).observe(cv);
@@ -603,7 +600,7 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
       es.forEach(function (x) {
         if (!x.isIntersecting) return; cont.unobserve(x.target);
         var fim = +x.target.getAttribute('data-conta'), t0 = performance.now();
-        (function passo(t) { var p = Math.min(1, (t - t0) / 1400); x.target.textContent = Math.round(fim * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(passo); })(t0);
+        (function passo(t) { var p = Math.min(1, (t - t0) / 1400); x.target.textContent = Math.round(fim * (1 - Math.pow(1 - p, 4))).toLocaleString('pt-BR'); if (p < 1) requestAnimationFrame(passo); })(t0);
       });
     }, { threshold: 0.6 });
     [].forEach.call(document.querySelectorAll('[data-conta]'), function (e) { cont.observe(e); });

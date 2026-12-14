@@ -1,7 +1,7 @@
-/* Mulheres & Quintais — simulação em ESCALA (21/11/2026, pedido do usuário: "simulação com 20.000 quintais em todo o Nordeste,
+/* Mulheres & Quintais — simulação em ESCALA (21/11/2026, coordenação: "simulação com 20.000 quintais em todo o Nordeste,
    para mostrar o sistema atual com capacidade de 20.000"). Só na página simulacao.html com ?escala=20000; nunca no sistema de verdade.
    Multiplica os dados da simulação (MQ.SIM_FIM, 200 quintais em 5 estados) em blocos de 40 quintais pelos nove estados do Nordeste,
-   repartidos pela ÁREA de cada estado (pedido do usuário, 21/11/2026: "faça proporcionalidade por tamanho do estado"; área do IBGE,
+   repartidos pela ÁREA de cada estado (coordenação, 21/11/2026: "faça proporcionalidade por tamanho do estado"; área do IBGE,
    referência 2025): cada bloco leva os 60 cadastros de um estado do plano (40 quintais), as visitas, diagnósticos, avaliações, custos,
    orientações de venda, pedidos de pagamento e entregas, com duas agentes de campo novas; cada estado tem uma articulação e um apoio.
    As metas, o orçamento e as vagas de cada estado acompanham. Tudo inventado e marcado como exemplo. */
@@ -71,7 +71,7 @@
     d.fichas.filter(daFonte).forEach((f, i) => { const n = Object.assign({}, f, { id: nid(f.id, c), uf, cpf: cpf(800000000 + c * 1000 + i),
       nome: f.nome.replace(/\s*\(.*\)$/, '') + ' ' + uf + '-' + c, bolsista_id: id(f.bolsista_id), criado_por: id(f.criado_por), exemplo: true });
       const ms = MUN[uf] || munPlano(uf); if (ms.length) n.municipio = ms[(i + c * 3) % ms.length];
-      /* v437 (relato do usuário: "fora do contorno do mapa"): nos estados do plano, o GPS de outro quintal inventado do mesmo município (a uns
+      /* v437 (relato da coordenação: "fora do contorno do mapa"): nos estados do plano, o GPS de outro quintal inventado do mesmo município (a uns
          50 m dele), que já está dentro do contorno; antes a cópia mudava de município e ficava com o GPS do quintal de origem */
       const viz = n.latitude != null && gpsMun[uf + '|' + n.municipio]; if (viz) { const [la, lo] = viz[(i + c) % viz.length]; n.latitude = +(la + ((i * 7 + c) % 11 - 5) * 0.0001).toFixed(5); n.longitude = +(lo + ((i * 5 + c * 3) % 11 - 5) * 0.0001).toFixed(5); }
       const pt = !viz && ponto(uf, n.municipio); if (pt && n.latitude != null) { n.latitude = +(pt[1] + ((i * 37 + c * 11) % 21 - 10) * 0.002).toFixed(5); n.longitude = +(pt[0] + ((i * 23 + c * 7) % 21 - 10) * 0.002).toFixed(5); }
@@ -108,7 +108,7 @@
   fixo('META_UF', { diagnosticos: porUf, quintais: porUf, visitas: porUf * 2 });
   fixo('VAGAS_UF', porUf); fixo('DIAS_CAMPO_UF', porUf * 5); fixo('VAGAS_POR_UF', vagasPorUf);
   multiplicado('METAS', m => ['diagnostico', 'implantacao', 'visitas'].includes(m.fonte));
-  /* orçamento (pedidos do usuário, 21/11/2026: "é 10 mil por quintal" e "aumente valores das rubricas por proporcionalidade"): o plano
+  /* orçamento (coordenação, 21/11/2026: "é 10 mil por quintal" e "aumente valores das rubricas por proporcionalidade"): o plano
      custa R$ 2 milhões para 200 quintais (R$ 10.000 por quintal); na escala, cada item e cada rubrica crescem na mesma proporção (× K),
      o total fica em R$ 10.000 por quintal e o item quintais continua R$ 5.000 por quintal. Repasses, cronograma mensal e a planilha de
      gastos da simulação acompanham. A memória de cálculo de cada item diz que foi multiplicada. */

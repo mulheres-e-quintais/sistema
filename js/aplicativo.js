@@ -2,6 +2,8 @@
    dentro da moldura. Entra no perfil apertando o mesmo botão "Entrar como…" da simulação (a página e a moldura são da mesma origem). */
 (function () {
   "use strict";
+  /* não abre dentro de site de terceiros (14/12/2026, auditoria) */
+  try { if (window.top !== window.self) { let mesmo = false; try { mesmo = window.top.location.origin === window.location.origin; } catch (e) { mesmo = false; } if (!mesmo) { document.documentElement.style.visibility = "hidden"; try { window.top.location = window.location.href; } catch (e) { /* sem acesso */ } } } } catch (e) { /* segue */ }
   const sel = { perfil: "bolsista", data: "2027-04-15", escala: "200" };
   const ifr = document.getElementById("sim"),
     carr = document.getElementById("carr"),

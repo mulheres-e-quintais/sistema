@@ -1,6 +1,6 @@
 /* Guarda o sistema no aparelho para abrir e preencher fichas sem internet.
    Os dados vão para o servidor pela fila do próprio app quando a conexão volta. */
-const VERSAO = 'mq-v502';
+const VERSAO = 'mq-v505';
 const ARQUIVOS = ['./', 'index.html', 'css/app.css', 'js/config.js', 'js/tudo.js', 'js/vendor/supabase-2.117.2.js', 'js/montado/resto.js',
   'assets/logo-claro.svg', 'assets/isotipo.svg', 'assets/fontes/libertinus-sans-marca-700.woff2', 'assets/fontes/plus-jakarta-sans-latin-wght-normal.woff2', 'assets/fontes/cormorant-garamond-latin-700-normal.woff2', 'assets/icon-192.png', 'assets/apple-touch-icon.png', 'assets/geo/pontos.json', 'manifest.webmanifest'];
 const EXTERNOS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -40,7 +40,7 @@ self.addEventListener('fetch', e => {
      "Há uma versão nova. Toque para atualizar". Página que não está guardada (simulação, primeira visita) vem da internet. */
   /* v415 (21/11/2026, "Não abriu" — simulação de 20.000): a página da simulação não é usada no campo; vem sempre da internet (a cópia
      guardada só sem sinal), senão quem já tinha aberto via a versão anterior, sem a escala */
-  if (e.request.mode === 'navigate' && u.pathname.endsWith('simulacao.html')) {
+  if (e.request.mode === 'navigate' && /(simulacao|divulgacao|aplicativo)\.html$/.test(u.pathname)) {   /* 14/12/2026: divulgação e aplicativo também vêm da internet primeiro */
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request, { ignoreSearch: true })));
     return;
   }
