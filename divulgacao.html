@@ -13,7 +13,6 @@
      Quintal (os tokens do modo apresentação, --ap-*), abertura com o mapa de pontos dos 5 estados (contorno real dos municípios) e os 29
      municípios do projeto acesos. Fonte: este modelo; node ferramentas/divulgacao/site/montar.js põe as telas e o mapa e
      node ferramentas/divulgacao/site/levar.js leva para a raiz como divulgacao.html. -->
-<script>try { if ((JSON.parse(localStorage.getItem("mq-aparencia") || "{}") || {}).contraste === true) document.documentElement.setAttribute("data-contraste", ""); } catch (e) {}</script>   <!-- 09/12/2026: o alto contraste escolhido no sistema vale aqui (mesma chave), antes de desenhar -->
 <style>
 @font-face { font-family: "Libertinus Sans"; font-weight: 700; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-700.woff2) format("woff2"); }
 :root {
@@ -32,16 +31,10 @@
     color-scheme: dark;
   }
 }
-:root[data-contraste] {   /* alto contraste do eMAG, como no sistema: fundo preto, letra branca, links e botões em amarelo, foco ciano */
   --ap-terra: #000000; --ap-terra-2: #1A1A1A; --ap-terra-3: #FFFFFF; --ap-creme: #FFFFFF; --ap-creme-2: #FFFFFF; --ap-apagado: #FFFFFF;
   --ap-terracota: #FFFF00; --ap-flor: #FFFF00; --ap-folha: #00FFFF; --ap-miolo: #FFFFFF; --ap-linha: #FFFFFF; --ap-foco: #00FFFF;
   --glow: transparent; --vidro: var(--ap-terra);
 }
-:root[data-contraste] a:not(.btn):not(.ba) { text-decoration: underline; }
-:root[data-contraste] .grad { background: none; color: var(--ap-terracota); }
-:root[data-contraste] .hero::before, :root[data-contraste] .hero::after, :root[data-contraste] .cta::before { display: none; }
-:root[data-contraste] .cartao, :root[data-contraste] .dd-l, :root[data-contraste] .num li { border-color: var(--ap-linha); }
-:root[data-contraste] .topo.rolou { backdrop-filter: none; border-bottom: 2px solid var(--ap-linha); }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 84px; background: var(--ap-terra); }
@@ -56,15 +49,12 @@ a { color: var(--ap-flor); }
 .rotulo { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ap-apagado); }
 .rotulo::before { content: ""; width: 28px; height: 1px; background: var(--ap-terracota); flex: none; }
 
-/* barra de acessibilidade do eMAG, como no sistema: guardada até o primeiro Tab; Alt+1 conteúdo, Alt+2 menu, Alt+4 rodapé; alto contraste */
+/* barra de acessibilidade do eMAG, como no sistema: guardada até o primeiro Tab; Alt+1 conteúdo, Alt+2 menu, Alt+4 rodapé */
 .barra-acess { position: absolute; left: 0; right: 0; top: 0; z-index: 100; transform: translateY(-110%); background: var(--ap-terra-2); padding: 8px 0; }
 .barra-acess:focus-within { transform: none; }
 .barra-acess ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .barra-acess .ba { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border: 2px solid var(--ap-creme); border-radius: 2px; background: transparent; color: var(--ap-creme); font: inherit; font-size: 15px; text-decoration: none; cursor: pointer; }
 .barra-acess kbd { font: inherit; font-size: 13px; font-weight: 700; padding: 0 6px; border: 1px solid currentColor; border-radius: 2px; }
-.barra-acess .ba-c { margin-left: auto; }
-.rod-acess { margin-top: 10px; }
-.rod-acess button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--ap-apagado); border-radius: 2px; background: transparent; color: var(--ap-creme); font: inherit; font-size: 14px; cursor: pointer; }
 main:focus, footer:focus, nav:focus { outline: none; }
 
 /* menu fixo no alto: transparente sobre a abertura, vidro escuro depois de rolar */
@@ -219,18 +209,22 @@ section.bloco.fundo { background: var(--ap-terra-2); }
 @media (max-width: 520px) { .cta .acoes .btn { flex: 1 1 100%; } }
 .cta p { color: var(--ap-creme-2); margin: 22px auto 0; max-width: 34em; }
 
-footer { padding: 48px 0 104px; background: var(--ap-terra-2); border-top: 1px solid var(--ap-linha); color: var(--ap-creme-2); font-size: 15px; text-align: center; }
-footer .wrap { display: grid; gap: 22px; justify-items: center; }
-footer b { display: block; color: var(--ap-creme); font: 700 20px/1.2 var(--marca); margin-bottom: 4px; }
-footer .fm { display: grid; gap: 6px; justify-items: center; }
-footer .fm .fp { font-size: 14px; line-height: 1.5; max-width: 46ch; }
-footer .fd { max-width: 46ch; font-size: 14px; line-height: 1.5; display: grid; gap: 6px; justify-items: center; padding-top: 20px; border-top: 1px solid var(--ap-linha); }
-footer .fd span:first-child { color: var(--ap-creme); font-size: 15px; }
-@media (min-width: 700px) {
-  footer { text-align: left; }
-  footer .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; justify-items: stretch; align-items: start; }
-  footer .fm { justify-items: start; }
-  footer .fd { max-width: none; justify-items: start; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid var(--ap-linha); }
+footer { padding: 48px 0 104px; background: var(--ap-terra-2); border-top: 1px solid var(--ap-linha); color: var(--ap-creme-2); font-size: 15px; }
+footer .wrap { display: grid; gap: 24px; }
+.rod-cima { display: grid; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--ap-linha); }
+footer .fm { display: flex; gap: 16px; align-items: center; }
+footer .fm img { flex: none; }
+footer .fm div { display: grid; gap: 4px; }
+footer b { display: block; color: var(--ap-creme); font: 700 20px/1.2 var(--marca); }
+footer .fd { display: grid; gap: 6px; font-size: 14px; line-height: 1.5; }
+footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
+.rod-links { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.rod-links a { color: var(--ap-creme); text-decoration: underline; text-underline-offset: 4px; min-height: 40px; display: inline-flex; align-items: center; }
+.rod-links a:hover { color: var(--ap-flor); }
+@media (min-width: 900px) {
+  .rod-cima { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  footer .fd { text-align: right; justify-items: end; }
+  .rod-links { justify-content: space-between; }
 }
 
 /* entrada de cena: o título sobe linha a linha e os blocos aparecem ao rolar */
@@ -272,7 +266,6 @@ footer .fd span:first-child { color: var(--ap-creme); font-size: 15px; }
   <li><a class="ba pular-ba" href="#conteudo" accesskey="1" aria-keyshortcuts="Alt+1">Ir para o conteúdo <kbd>1</kbd></a></li>
   <li><a class="ba" href="#menu" accesskey="2" aria-keyshortcuts="Alt+2">Ir para o menu <kbd>2</kbd></a></li>
   <li><a class="ba" href="#rodape" accesskey="4" aria-keyshortcuts="Alt+4">Ir para o rodapé <kbd>4</kbd></a></li>
-  <li class="ba-c"><button type="button" class="ba" data-contraste-bt aria-pressed="false">Alto contraste</button></li>
 </ul></div></nav>
 <header class="topo" id="topo">
   <div class="wrap">
@@ -424,8 +417,16 @@ footer .fd span:first-child { color: var(--ap-creme); font-size: 15px; }
 
 <footer id="rodape" tabindex="-1">
   <div class="wrap">
-    <div class="fm"><b>Mulheres &amp; Quintais</b><span>Quintais Produtivos para Mulheres Rurais</span><span class="fp">Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar, Subsecretaria de Mulheres Rurais</span></div>
-    <div class="fd"><span>IFRN Campus Apodi · MPA · FUNCERN · MDA</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span><span class="rod-acess"><button type="button" data-contraste-bt aria-pressed="false">Alto contraste</button></span></div>
+    <div class="rod-cima">
+      <div class="fm"><img src="assets/isotipo.svg" alt="" width="36" height="52"><div><b>Mulheres &amp; Quintais</b><span>Quintais Produtivos para Mulheres Rurais</span></div></div>
+      <div class="fd"><span class="fd-p">IFRN Campus Apodi · MPA · FUNCERN · MDA</span><span>Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar, Subsecretaria de Mulheres Rurais.</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
+    </div>
+    <nav class="rod-links" aria-label="Rodapé">
+      <a href="./">Entrar no sistema</a>
+      <a href="simulacao.html">Experimentar sem cadastro</a>
+      <a href="#campo">O que o sistema faz</a>
+      <a href="#inicio">Voltar ao início</a>
+    </nav>
   </div>
 </footer>
 
@@ -441,18 +442,7 @@ footer .fd span:first-child { color: var(--ap-creme); font-size: 15px; }
   if (calmo) raiz.classList.add('calmo');
   var enfeite = fino && calmo; /* magnético, brilho, inclinação e mira só com mouse e sem "reduzir movimento" */
 
-  /* 09/12/2026: acessibilidade como no sistema (eMAG): alto contraste com a mesma chave (mq-aparencia) e Alt+1, Alt+2, Alt+4 */
-  var cbts = [].slice.call(document.querySelectorAll('[data-contraste-bt]'));
-  function lerAp() { try { return JSON.parse(localStorage.getItem('mq-aparencia') || '{}') || {}; } catch (e) { return {}; } }
-  function marcarContraste() { var c = raiz.hasAttribute('data-contraste'); cbts.forEach(function (b) { b.setAttribute('aria-pressed', c ? 'true' : 'false'); }); }
-  cbts.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var c = !raiz.hasAttribute('data-contraste'); if (c) raiz.setAttribute('data-contraste', ''); else raiz.removeAttribute('data-contraste');
-      var v = lerAp(); v.contraste = c; try { localStorage.setItem('mq-aparencia', JSON.stringify(v)); } catch (e) {}
-      marcarContraste(); if (mapa) mapa.refazer();
-    });
-  });
-  marcarContraste();
+  /* 09/12/2026: atalhos do eMAG como no sistema (Alt+1, Alt+2, Alt+4); o alto contraste saiu da página em 14/12/2026, a pedido do Diretor-Geral */
   function irPara(id) { var a = document.getElementById(id); if (!a) return; a.scrollIntoView({ block: 'start' }); a.focus({ preventScroll: true }); }
   [].slice.call(document.querySelectorAll('.barra-acess a[href^="#"]')).forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); irPara(a.getAttribute('href').slice(1)); });
@@ -464,7 +454,7 @@ footer .fd span:first-child { color: var(--ap-creme); font-size: 15px; }
   });
 
   /* o mapa de pontos da abertura: grade dos 5 estados (contorno real dos municípios), os 29 municípios do projeto e a rede entre eles.
-     Uma linha de leitura atravessa o mapa e acende os pontos; parado com "reduzir movimento", no alto contraste e fora da tela. */
+     Uma linha de leitura atravessa o mapa e acende os pontos; parado com "reduzir movimento" e fora da tela. */
   var mapa = (function () {
     var cv = document.getElementById('mapa'); if (!cv || !cv.getContext) return null;
     var d; try { d = JSON.parse(atob(cv.getAttribute('data-mapa').replace('base64,', ''))); } catch (e) { return null; }
@@ -474,7 +464,7 @@ footer .fd span:first-child { color: var(--ap-creme); font-size: 15px; }
     var esc = 1, ox = 0, oy = 0, dpr = 1, cor = {}, visivel = true, rodando = false, t0 = 0, quadro = 0;
     var UFS = ['', 'AL', 'BA', 'PE', 'PI', 'SE'];
     function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim(); }
-    function parado() { return !calmo || raiz.hasAttribute('data-contraste'); }
+    function parado() { return !calmo; }
     function px(i) { return ox + (i + 0.5) * esc; }
     function py(j) { return oy + (j + 0.5) * esc; }
     function medir() {
@@ -486,7 +476,7 @@ footer .fd span:first-child { color: var(--ap-creme); font-size: 15px; }
       bctx.clearRect(0, 0, base.width, base.height);
       var rp = Math.max(0.8 * dpr, esc * 0.2);
       for (var n = 0; n < pts.length; n++) {
-        var p = pts[n]; bctx.globalAlpha = raiz.hasAttribute('data-contraste') ? 0.55 : 0.42; bctx.fillStyle = cor[p[2]];
+        var p = pts[n]; bctx.globalAlpha = 0.42; bctx.fillStyle = cor[p[2]];
         bctx.beginPath(); bctx.arc(px(p[0]), py(p[1]), rp, 0, 6.2832); bctx.fill();
       }
       bctx.globalAlpha = 1; bctx.fillStyle = cor.apagado; bctx.font = '600 ' + Math.round(11 * dpr) + 'px system-ui, sans-serif'; bctx.textAlign = 'center';
@@ -529,7 +519,7 @@ footer .fd span:first-child { color: var(--ap-creme); font-size: 15px; }
         }
         var gl = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0 * 4.5);
         gl.addColorStop(0, cor.terracota); gl.addColorStop(1, 'transparent');
-        ctx.globalAlpha = raiz.hasAttribute('data-contraste') ? 0 : 0.55; ctx.fillStyle = gl; ctx.fillRect(cx - r0 * 5, cy - r0 * 5, r0 * 10, r0 * 10);
+        ctx.globalAlpha = 0.55; ctx.fillStyle = gl; ctx.fillRect(cx - r0 * 5, cy - r0 * 5, r0 * 10, r0 * 10);
         ctx.globalAlpha = 1; ctx.fillStyle = cor.flor; ctx.fillRect(cx - r0, cy - r0, r0 * 2, r0 * 2);
       });
     }
