@@ -459,7 +459,9 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
     var cv = document.getElementById('mapa'); if (!cv || !cv.getContext) return null;
     var d; try { d = JSON.parse(atob(cv.getAttribute('data-mapa').replace('base64,', ''))); } catch (e) { return null; }
     var g = atob(d.g), W = d.w, H = d.h, pts = [], col = [];
-    for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) { var k = g.charCodeAt(j * W + i); if (k) { pts.push([i, j, k]); (col[i] = col[i] || []).push(pts.length - 1); } }
+    function em(i, j) { return i < 0 || j < 0 || i >= W || j >= H ? 0 : g.charCodeAt(j * W + i); }
+    /* ponto de contorno: algum vizinho é de outro estado ou fica fora do mapa (14/12/2026: contornos em destaque, pedido do Diretor-Geral) */
+    for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) { var k = em(i, j); if (k) { pts.push([i, j, k, em(i - 1, j) !== k || em(i + 1, j) !== k || em(i, j - 1) !== k || em(i, j + 1) !== k]); (col[i] = col[i] || []).push(pts.length - 1); } }
     var ctx = cv.getContext('2d'), base = document.createElement('canvas'), bctx = base.getContext('2d');
     var esc = 1, ox = 0, oy = 0, dpr = 1, cor = {}, visivel = true, rodando = false, t0 = 0, quadro = 0;
     var UFS = ['', 'AL', 'BA', 'PE', 'PI', 'SE'];
@@ -476,8 +478,8 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
       bctx.clearRect(0, 0, base.width, base.height);
       var rp = Math.max(0.8 * dpr, esc * 0.2);
       for (var n = 0; n < pts.length; n++) {
-        var p = pts[n]; bctx.globalAlpha = 0.42; bctx.fillStyle = cor[p[2]];
-        bctx.beginPath(); bctx.arc(px(p[0]), py(p[1]), rp, 0, 6.2832); bctx.fill();
+        var p = pts[n]; bctx.globalAlpha = p[3] ? 0.9 : 0.36; bctx.fillStyle = p[3] ? cor.creme : cor[p[2]];
+        bctx.beginPath(); bctx.arc(px(p[0]), py(p[1]), p[3] ? rp * 1.3 : rp, 0, 6.2832); bctx.fill();
       }
       bctx.globalAlpha = 1; bctx.fillStyle = cor.apagado; bctx.font = '600 ' + Math.round(11 * dpr) + 'px system-ui, sans-serif'; bctx.textAlign = 'center';
       d.u.forEach(function (u) { bctx.fillText(u[0].split('').join(' '), px(u[1]), py(u[2]) - esc * 3); });
