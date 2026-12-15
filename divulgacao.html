@@ -217,6 +217,14 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
 .rod-links { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
 .rod-links a { color: var(--ap-creme); text-decoration: underline; text-underline-offset: 4px; min-height: 40px; display: inline-flex; align-items: center; }
 .rod-links a:hover { color: var(--ap-flor); }
+/* 15/12/2026, pedido do usuário com o rodapé do Manejo Sanitário de exemplo: no celular e no tablet, marca no alto, fio e o resto centralizado */
+@media (max-width: 899px) {
+  .rod-cima { gap: 24px; padding-bottom: 0; border-bottom: 0; }
+  footer .fm { justify-self: center; }
+  footer .rod-cima::before { content: ""; order: 1; border-top: 1px solid var(--ap-linha); }
+  footer .fd { order: 2; text-align: center; justify-items: center; }
+  .rod-links { justify-content: center; gap: 8px 32px; }
+}
 @media (min-width: 900px) {
   .rod-cima { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   footer .fd { text-align: right; justify-items: end; }
