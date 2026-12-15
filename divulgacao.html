@@ -206,37 +206,40 @@ section.bloco.fundo { background: var(--ap-terra-2); }
 @media (max-width: 520px) { .cta .acoes .btn { flex: 1 1 100%; } }
 .cta p { color: var(--ap-creme-2); margin: 22px auto 0; max-width: 34em; }
 
-footer { padding: 40px 0; background: var(--ap-faixa); border-top: 1px solid var(--ap-linha); color: var(--ap-creme-2); font-size: 15px; }
-footer .wrap { display: grid; gap: 24px; }
-.rod-cima { display: grid; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--ap-linha); }
+/* rodapé (15/12/2026, pedido do usuário: "melhore a disposição e a apresentação dos dados"): marca e projeto, Acesso, Parceria; embaixo a LGPD e a Acessibilidade */
+footer { padding: 48px 0 0; background: var(--ap-faixa); border-top: 1px solid var(--ap-linha); color: var(--ap-creme-2); font-size: 15px; line-height: 1.5; }
+.rod-grade { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; padding-bottom: 36px; }
 footer .fm { display: flex; gap: 16px; align-items: center; }
 footer .fm img { flex: none; }
 footer .fm div { display: grid; gap: 4px; }
 footer b { display: block; color: var(--ap-creme); font: 700 20px/1.2 var(--marca); }
-footer .fd { display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }   /* 15/12/2026: o rodapé num tamanho só */
-footer .fd .fd-p { color: var(--ap-creme); }
-.rod-links { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
-.rod-links a { color: var(--ap-creme); text-decoration: underline; text-underline-offset: 4px; min-height: 40px; display: inline-flex; align-items: center; }
-.rod-links a:hover { color: var(--ap-flor); }
-/* 15/12/2026, pedido do usuário com o rodapé do Manejo Sanitário de exemplo: no celular e no tablet, marca no alto, fio e o resto centralizado */
-@media (max-width: 899px) {
-  .rod-cima { gap: 24px; padding-bottom: 0; border-bottom: 0; }
-  footer .fm { justify-self: center; }
-  footer .rod-cima::before { content: ""; order: 1; border-top: 1px solid var(--ap-linha); }
-  footer .fd { order: 2; text-align: center; justify-items: center; }
-  footer .wrap { gap: 20px; }
-  .rod-links { justify-content: center; gap: 4px 32px; }
-  .rod-links a { min-height: 32px; }
+.rod-proj { margin: 18px 0 0; max-width: 30em; }
+.rod-t { margin: 0 0 10px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--ap-creme); }
+.rod-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rod-lista li { min-height: 32px; display: flex; align-items: center; }
+.rod-lista a { color: var(--ap-creme-2); text-decoration: underline; text-decoration-color: var(--ap-apagado); text-underline-offset: 4px; min-height: 32px; display: inline-flex; align-items: center; }
+.rod-lista a:hover, .rod-base a:hover { color: var(--ap-flor); text-decoration-color: currentColor; }
+.rod-base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding: 16px 0 20px; border-top: 1px solid var(--ap-linha); }
+.rod-base p { margin: 0; }
+.rod-base a { color: var(--ap-creme); text-decoration: underline; text-underline-offset: 4px; min-height: 32px; display: inline-flex; align-items: center; }
+@media (max-width: 899px) {   /* iPad em pé e iPhone deitado: a marca na largura toda, Acesso e Parceria lado a lado */
+  footer { padding-top: 40px; }
+  .rod-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 32px; padding-bottom: 28px; }
+  .rod-marca { grid-column: 1 / -1; }
+  .rod-proj { max-width: none; }
 }
-@media (max-width: 520px) {
-  .rod-links { display: grid; grid-template-columns: auto auto; justify-content: space-evenly; gap: 4px 20px; justify-items: start; text-align: left; }   /* 15/12/2026: iPhone em pé com os links em duas colunas */
+@media (max-width: 520px) {   /* iPhone em pé: um bloco embaixo do outro; links em duas colunas, parceria numa linha */
+  .rod-grade { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .rod-acesso .rod-lista { grid-template-columns: auto auto; justify-content: start; column-gap: 28px; }
+  .rod-parc { display: flex; flex-wrap: wrap; gap: 0 6px; }
+  .rod-parc li + li::before { content: "·"; margin-right: 6px; color: var(--ap-apagado); }
+  .rod-base { flex-direction: column; align-items: flex-start; }
 }
-@media (min-width: 361px) and (max-width: 520px) { .rod-links a { white-space: nowrap; } }   /* cada link numa linha; abaixo de 361 px pode quebrar */
-@media (min-width: 900px) {
-  footer { padding: 48px 0; }   /* 15/12/2026: altura do rodapé do Manejo Sanitário */
-  .rod-cima { grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: start; }
-  footer .fd { text-align: right; justify-items: end; }
-  .rod-links { justify-content: space-between; }   /* 15/12/2026: os links pela linha inteira; o botão Topo some quando o rodapé aparece */
+@media (min-width: 361px) and (max-width: 520px) { .rod-lista a { white-space: nowrap; } }   /* cada link numa linha; abaixo de 361 px pode quebrar */
+@media (max-width: 360px) {   /* iPhone SE e telas estreitas: links numa coluna, parceria em duas sem o ponto */
+  .rod-acesso .rod-lista { grid-template-columns: minmax(0, 1fr); }
+  .rod-parc { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 28px; }
+  .rod-parc li + li::before { content: none; }
 }
 
 /* entrada de cena: o título sobe linha a linha e os blocos aparecem ao rolar */
@@ -430,17 +433,34 @@ footer .fd .fd-p { color: var(--ap-creme); }
 
 <footer id="rodape" tabindex="-1">
   <div class="wrap">
-    <div class="rod-cima">
-      <div class="fm"><img src="assets/isotipo.svg" alt="" width="36" height="52"><div><b>Mulheres &amp; Quintais</b><span>Quintais Produtivos para Mulheres Rurais</span></div></div>
-      <div class="fd"><span class="fd-p">IFRN Campus Apodi · MPA · FUNCERN · MDA</span><span>Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar, Subsecretaria de Mulheres Rurais.</span><span>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</span></div>
+    <div class="rod-grade">
+      <div class="rod-marca">
+        <div class="fm"><img src="assets/isotipo.svg" alt="" width="36" height="52"><div><b>Mulheres &amp; Quintais</b><span>Quintais Produtivos para Mulheres Rurais</span></div></div>
+        <p class="rod-proj">Projeto com o Ministério do Desenvolvimento Agrário e Agricultura Familiar, Subsecretaria de Mulheres Rurais.</p>
+      </div>
+      <nav class="rod-acesso" aria-labelledby="rod-t-acesso">
+        <h2 class="rod-t" id="rod-t-acesso">Acesso</h2>
+        <ul class="rod-lista">
+          <li><a href="./">Entrar no sistema</a></li>
+          <li><a href="simulacao.html">Experimentar sem cadastro</a></li>
+          <li><a href="#campo">O que o sistema faz</a></li>
+          <li><a href="#inicio">Voltar ao início</a></li>
+        </ul>
+      </nav>
+      <div class="rod-parceria">
+        <h2 class="rod-t">Parceria</h2>
+        <ul class="rod-lista rod-parc">
+          <li>IFRN Campus Apodi</li>
+          <li>MPA</li>
+          <li>FUNCERN</li>
+          <li>MDA</li>
+        </ul>
+      </div>
     </div>
-    <nav class="rod-links" aria-label="Rodapé">
-      <a href="./">Entrar no sistema</a>
-      <a href="simulacao.html">Experimentar sem cadastro</a>
-      <a href="#campo">O que o sistema faz</a>
-      <a href="#inicio">Voltar ao início</a>
+    <div class="rod-base">
+      <p>Dados protegidos pela LGPD (Lei nº 13.709/2018), usados só para o projeto.</p>
       <a href="./#acessibilidade">Acessibilidade</a>
-    </nav>
+    </div>
   </div>
 </footer>
 
