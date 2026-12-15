@@ -32,7 +32,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 84px; background: var(--ap-terra); }
+html { scroll-padding-top: 84px; background: var(--ap-terra); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* 15/12/2026: o iPhone deitado aumentava umas linhas e outras não */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--ap-terra); color: var(--ap-creme); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { line-height: 1.1; margin: 0; font-weight: 700; letter-spacing: -.025em; overflow-wrap: break-word; text-wrap: balance; }
@@ -129,6 +129,7 @@ main:focus, footer:focus, nav:focus { outline: none; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .hero h1 { font-size: clamp(28px, 7.6cqi, 46px); }
   .palco { max-height: none; width: min(100%, calc(62svh * 92 / 122)); }
+  .palco .hud, .palco .hud-t { display: none; }   /* 15/12/2026: no iPhone em pé as legendas cobriam o mapa; os mesmos números estão logo abaixo */
   .rolar { display: none; }
 }
 
@@ -212,8 +213,8 @@ footer .fm { display: flex; gap: 16px; align-items: center; }
 footer .fm img { flex: none; }
 footer .fm div { display: grid; gap: 4px; }
 footer b { display: block; color: var(--ap-creme); font: 700 20px/1.2 var(--marca); }
-footer .fd { display: grid; gap: 6px; font-size: 14px; line-height: 1.5; }
-footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
+footer .fd { display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }   /* 15/12/2026: o rodapé num tamanho só */
+footer .fd .fd-p { color: var(--ap-creme); }
 .rod-links { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
 .rod-links a { color: var(--ap-creme); text-decoration: underline; text-underline-offset: 4px; min-height: 40px; display: inline-flex; align-items: center; }
 .rod-links a:hover { color: var(--ap-flor); }
@@ -227,6 +228,10 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
   .rod-links { justify-content: center; gap: 4px 32px; }
   .rod-links a { min-height: 32px; }
 }
+@media (max-width: 520px) {
+  .rod-links { display: grid; grid-template-columns: auto auto; justify-content: space-evenly; gap: 4px 20px; justify-items: start; text-align: left; }   /* 15/12/2026: iPhone em pé com os links em duas colunas */
+}
+@media (min-width: 361px) and (max-width: 520px) { .rod-links a { white-space: nowrap; } }   /* cada link numa linha; abaixo de 361 px pode quebrar */
 @media (min-width: 900px) {
   footer { padding: 48px 0; }   /* 15/12/2026: altura do rodapé do Manejo Sanitário */
   .rod-cima { grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: start; }
