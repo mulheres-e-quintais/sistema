@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-19PNWlUV87IW2DaRX4AJFUjZTXJTDyMlyA9mTd14SdM='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-rB4twJpRVLbhHPqTtxflxxpj4yIcbCx2wFZRkPVFgKE='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2E1D12">
 <link rel="icon" href="assets/icon-192.png">
@@ -205,7 +205,7 @@ section.bloco.fundo { background: var(--ap-terra-2); }
 @media (max-width: 520px) { .cta .acoes .btn { flex: 1 1 100%; } }
 .cta p { color: var(--ap-creme-2); margin: 22px auto 0; max-width: 34em; }
 
-footer { padding: 40px 0 96px; background: var(--ap-faixa); border-top: 1px solid var(--ap-linha); color: var(--ap-creme-2); font-size: 15px; }
+footer { padding: 40px 0; background: var(--ap-faixa); border-top: 1px solid var(--ap-linha); color: var(--ap-creme-2); font-size: 15px; }
 footer .wrap { display: grid; gap: 24px; }
 .rod-cima { display: grid; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--ap-linha); }
 footer .fm { display: flex; gap: 16px; align-items: center; }
@@ -231,7 +231,7 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
   footer { padding: 48px 0; }   /* 15/12/2026: altura do rodapé do Manejo Sanitário */
   .rod-cima { grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: start; }
   footer .fd { text-align: right; justify-items: end; }
-  .rod-links { justify-content: flex-start; gap: 12px 40px; padding-right: 120px; }   /* o canto direito fica para o botão Topo */
+  .rod-links { justify-content: space-between; }   /* 15/12/2026: os links pela linha inteira; o botão Topo some quando o rodapé aparece */
 }
 
 /* entrada de cena: o título sobe linha a linha e os blocos aparecem ao rolar */
@@ -570,7 +570,9 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
     espera = false;
     var y = window.scrollY, vh = window.innerHeight;
     topo.classList.toggle('rolou', y > 8);
-    btn.classList.toggle('mostra', y > Math.max(600, vh));
+    /* 15/12/2026: some quando o rodapé aparece (os links do rodapé vão até a borda, como no Manejo) */
+    var rod = document.getElementById('rodape');
+    btn.classList.toggle('mostra', y > Math.max(600, vh) && !(rod && rod.getBoundingClientRect().top < vh));
     var ref = y + 120, atual = -1;
     secoes.forEach(function (s, i) { if (s && s.offsetTop <= ref) atual = i; });
     links.forEach(function (a, i) { a.classList.toggle('ativo', i === atual); if (i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
