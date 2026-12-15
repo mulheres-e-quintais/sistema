@@ -146,7 +146,7 @@ section.bloco { position: relative; padding: 112px 0; overflow: hidden; }
 section.bloco.fundo { background: var(--ap-terra-2); }
 .cap { position: absolute; right: max(20px, calc(50% - 600px)); top: 56px; font-size: clamp(96px, 16vw, 220px); font-weight: 800; line-height: .8; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1px var(--ap-terra-3); pointer-events: none; user-select: none; z-index: 0; }
 .bloco .wrap { position: relative; z-index: 1; }
-.bloco h2 { font-size: clamp(28px, 3.4vw, 46px); margin: 18px 0 16px; max-width: 16em; }
+.bloco h2 { font-size: clamp(28px, 3.4vw, 46px); margin: 18px 0 16px; text-wrap: wrap; }   /* 15/12/2026: até o fim da linha, sem largura máxima nem linhas equilibradas */
 .bloco .sub { color: var(--ap-creme-2); font-size: 18px; max-width: 36em; }
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 52px; background: var(--ap-linha); border: 1px solid var(--ap-linha); }
 .grade.g4 { grid-template-columns: repeat(4, 1fr); }
@@ -165,7 +165,7 @@ section.bloco.fundo { background: var(--ap-terra-2); }
 .cartao p { color: var(--ap-creme-2); font-size: 16px; position: relative; }
 .cartao .n { display: block; font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--ap-flor); margin-bottom: 18px; position: relative; }
 .cartao .ic { display: block; width: 28px; height: 28px; margin-bottom: 20px; color: var(--ap-flor); position: relative; }
-.nota { margin-top: 32px; padding: 18px 22px; border-left: 2px solid var(--ap-folha); background: color-mix(in srgb, var(--ap-folha) 8%, transparent); color: var(--ap-creme-2); max-width: 46em; }
+.nota { margin-top: 32px; padding: 18px 22px; border-left: 2px solid var(--ap-folha); background: color-mix(in srgb, var(--ap-folha) 8%, transparent); color: var(--ap-creme-2); }
 .nota b { color: var(--ap-creme); }
 
 /* o caminho do quintal: a linha acende conforme a página desce */
@@ -205,7 +205,7 @@ section.bloco.fundo { background: var(--ap-terra-2); }
 @media (max-width: 520px) { .cta .acoes .btn { flex: 1 1 100%; } }
 .cta p { color: var(--ap-creme-2); margin: 22px auto 0; max-width: 34em; }
 
-footer { padding: 48px 0 104px; background: var(--ap-faixa); border-top: 1px solid var(--ap-linha); color: var(--ap-creme-2); font-size: 15px; }
+footer { padding: 40px 0 96px; background: var(--ap-faixa); border-top: 1px solid var(--ap-linha); color: var(--ap-creme-2); font-size: 15px; }
 footer .wrap { display: grid; gap: 24px; }
 .rod-cima { display: grid; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--ap-linha); }
 footer .fm { display: flex; gap: 16px; align-items: center; }
@@ -223,12 +223,15 @@ footer .fd .fd-p { color: var(--ap-creme); font-size: 15px; }
   footer .fm { justify-self: center; }
   footer .rod-cima::before { content: ""; order: 1; border-top: 1px solid var(--ap-linha); }
   footer .fd { order: 2; text-align: center; justify-items: center; }
-  .rod-links { justify-content: center; gap: 8px 32px; }
+  footer .wrap { gap: 20px; }
+  .rod-links { justify-content: center; gap: 4px 32px; }
+  .rod-links a { min-height: 32px; }
 }
 @media (min-width: 900px) {
-  .rod-cima { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  footer { padding: 48px 0; }   /* 15/12/2026: altura do rodapé do Manejo Sanitário */
+  .rod-cima { grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: start; }
   footer .fd { text-align: right; justify-items: end; }
-  .rod-links { justify-content: space-between; }
+  .rod-links { justify-content: flex-start; gap: 12px 40px; padding-right: 120px; }   /* o canto direito fica para o botão Topo */
 }
 
 /* entrada de cena: o título sobe linha a linha e os blocos aparecem ao rolar */
