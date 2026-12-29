@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-6DxTG6j1AOqRJzsSyozweVIbmCZuXdrS9Yw1OjDh2Kc='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-BW9QLmlGxPLZ5DqBmtUImLKefknBxHuYcOTeHr9AOfk='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#2F6B3F">
+<meta name="theme-color" content="#F5C860">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -18,8 +18,8 @@
 @font-face { font-family: "Source Sans 3"; font-weight: 700 800; font-display: swap; src: url(assets/fontes/source-sans-3-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: "Libertinus Sans"; font-weight: 700; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-700.woff2) format("woff2"); }
 :root {
-  --ap-terra: #F3F6EE; --ap-terra-2: #FFFFFF; --ap-terra-3: #DCE6D6; --ap-creme: #1E2A20; --ap-creme-2: #445146; --ap-apagado: #445146;
-  --ap-terracota: #2F6B3F; --ap-flor: #A34418; --ap-folha: #2F6B3F; --ap-miolo: #AF5020; --ap-linha: rgba(30, 42, 32, .20); --ap-foco: #2F6B3F; --ap-faixa: #2F6B3F;
+  --ap-terra: #F4F7F2; --ap-terra-2: #FFFFFF; --ap-terra-3: #DCE6D6; --ap-creme: #14261B; --ap-creme-2: #445146; --ap-apagado: #445146;
+  --ap-terracota: #14432D; --ap-flor: #14432D; --ap-folha: #14432D; --ap-miolo: #E0A526; --ap-linha: rgba(30, 42, 32, .20); --ap-foco: #14432D; --ap-faixa: #0F3524;
   --uf-AL: #8A9A5B; --uf-BA: #C9A24B; --uf-PE: #A47A5A; --uf-PI: #6B9A4F; --uf-SE: #D9A88F;
   --glow: color-mix(in srgb, var(--ap-terracota) 22%, transparent);
   --vidro: color-mix(in srgb, var(--ap-terra-2) 72%, transparent);
@@ -29,7 +29,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ap-terra: #12281A; --ap-terra-2: #1A3523; --ap-terra-3: #2F5B3D; --ap-creme: #F4F7F1; --ap-creme-2: #CFDCCB; --ap-apagado: #AEBDAC;
-    --ap-terracota: #F0B45A; --ap-flor: #F6D27A; --ap-folha: #9FD6A8; --ap-miolo: #F0B45A; --ap-linha: rgba(244, 247, 241, .18); --ap-foco: #F0B45A; --ap-faixa: #1F4A2B;
+    --ap-terracota: #F0B45A; --ap-flor: #F6D27A; --ap-folha: #9FD6A8; --ap-miolo: #F0B45A; --ap-linha: rgba(244, 247, 241, .18); --ap-foco: #F0B45A; --ap-faixa: #0F3524;
     color-scheme: dark;
   }
 }
@@ -58,7 +58,9 @@ main:focus, footer:focus, nav:focus { outline: none; }
 /* menu fixo no alto: transparente sobre a abertura, vidro escuro depois de rolar */
 /* 15/12/2026, pedido do usuário: cabeçalho e rodapé na mesma cor, diferente do corpo */
 /* D-88: cabeçalho e rodapé em verde-folha, letra clara, nos dois modos */
-.topo, footer { --ap-creme: #FFFFFF; --ap-creme-2: #E4EFE1; --ap-flor: #FFFFFF; --ap-terracota: #FFFFFF; --ap-terra: #1F4A2B; --ap-foco: #FFFFFF; --ap-linha: rgba(255, 255, 255, .30); }
+/* D-90 (29/12/2026): cabeçalho dourado com letra escura; abertura e rodapé em verde-mata; miolo branco. Iguais no claro e no escuro. */
+.topo { --ap-creme: #1B2A20; --ap-creme-2: #3A3A1C; --ap-flor: #14432D; --ap-terracota: #14432D; --ap-terra: #FFFFFF; --ap-foco: #14261B; --ap-linha: rgba(27, 42, 32, .30); --ap-faixa: #F5C860; }
+.hero, footer { --ap-terra: #0F3524; --ap-terra-3: #3B6B52; --ap-creme: #FFFFFF; --ap-creme-2: #D6E4D8; --ap-apagado: #A9C2AF; --ap-flor: #F5C860; --ap-terracota: #F5C860; --ap-miolo: #F5C860; --ap-foco: #F5C860; --ap-linha: rgba(255, 255, 255, .20); color: var(--ap-creme); }
 .topo { position: sticky; top: 0; z-index: 50; background: var(--ap-faixa); border-bottom: 1px solid var(--ap-linha); }
 .topo .wrap { display: flex; align-items: center; gap: 16px; min-height: 68px; }
 .marca { display: flex; align-items: center; gap: 12px; color: var(--ap-creme); text-decoration: none; margin-right: auto; }
@@ -330,7 +332,7 @@ footer .rod-dir { grid-column: 1 / -1; margin-top: -16px; }
         <li class="rev"><b class="grad" data-conta="200">200</b><span>quintais produtivos</span></li>
         <li class="rev" style="--atraso:.08s"><b class="grad" data-conta="5">5</b><span>estados</span></li>
         <li class="rev" style="--atraso:.16s"><b class="grad" data-conta="29">29</b><span>municípios</span></li>
-        <li class="rev" style="--atraso:.24s"><b class="grad" data-conta="1000">1.000</b><span>visitas técnicas</span></li>
+        <li class="rev" style="--atraso:.24s"><b class="grad" data-conta="800">800</b><span>visitas técnicas</span></li>
       </ul>
     </div>
   </section>
@@ -485,7 +487,7 @@ footer .rod-dir { grid-column: 1 / -1; margin-top: -16px; }
     var ctx = cv.getContext('2d'), base = document.createElement('canvas'), bctx = base.getContext('2d');
     var esc = 1, ox = 0, oy = 0, dpr = 1, cor = {}, visivel = true, rodando = false, t0 = 0, quadro = 0;
     var UFS = ['', 'AL', 'BA', 'PE', 'PI', 'SE'];
-    function css(v) { return getComputedStyle(raiz).getPropertyValue(v).trim(); }
+    function css(v) { return getComputedStyle(cv).getPropertyValue(v).trim(); }
     var fim = 0;   /* a animação dura até 5 s e para no quadro inteiro (WCAG 2.2.2, auditoria de 14/12/2026) */
     function parado() { return !calmo || (fim && Date.now() > fim); }
     function px(i) { return ox + (i + 0.5) * esc; }
