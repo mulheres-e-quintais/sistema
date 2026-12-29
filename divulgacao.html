@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-/7Ge/R8RP8nejn91AE6fNbEF/FbYQKa13QRQaoTrt14='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#10242B">
+<meta name="theme-color" content="#F0B93A">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -19,7 +19,7 @@
 @font-face { font-family: "Libertinus Sans"; font-weight: 700; font-display: swap; src: url(assets/fontes/libertinus-sans-marca-700.woff2) format("woff2"); }
 :root {
   --ap-terra: #0B3A42; --ap-terra-2: #0F4A54; --ap-terra-3: #1C6470; --ap-creme: #F3F7F5; --ap-creme-2: #C9DBDA; --ap-apagado: #A9BCBC;
-  --ap-terracota: #F0B93A; --ap-flor: #F6D27A; --ap-folha: #9CCB76; --ap-miolo: #F2C94C; --ap-linha: rgba(243, 247, 245, .18); --ap-foco: #F2C94C; --ap-faixa: #0B3A42;
+  --ap-terracota: #F0B93A; --ap-flor: #F6D27A; --ap-folha: #9CCB76; --ap-miolo: #F2C94C; --ap-linha: rgba(243, 247, 245, .18); --ap-foco: #F2C94C; --ap-faixa: #0F5964;
   --uf-AL: #8A9A5B; --uf-BA: #C9A24B; --uf-PE: #A47A5A; --uf-PI: #6B9A4F; --uf-SE: #D9A88F;
   --glow: color-mix(in srgb, var(--ap-terracota) 22%, transparent);
   --vidro: color-mix(in srgb, var(--ap-terra-2) 72%, transparent);
@@ -29,7 +29,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ap-terra: #0B3A42; --ap-terra-2: #0F4A54; --ap-terra-3: #1C6470; --ap-creme: #F3F7F5; --ap-creme-2: #C9DBDA; --ap-apagado: #A9BCBC;
-    --ap-terracota: #F0B93A; --ap-flor: #F6D27A; --ap-folha: #9CCB76; --ap-miolo: #F2C94C; --ap-linha: rgba(243, 247, 245, .18); --ap-foco: #F2C94C; --ap-faixa: #0B3A42;
+    --ap-terracota: #F0B93A; --ap-flor: #F6D27A; --ap-folha: #9CCB76; --ap-miolo: #F2C94C; --ap-linha: rgba(243, 247, 245, .18); --ap-foco: #F2C94C; --ap-faixa: #0F5964;
     color-scheme: dark;
   }
 }
@@ -57,6 +57,8 @@ main:focus, footer:focus, nav:focus { outline: none; }
 
 /* menu fixo no alto: transparente sobre a abertura, vidro escuro depois de rolar */
 /* 15/12/2026, pedido do usuário: cabeçalho e rodapé na mesma cor, diferente do corpo */
+/* D-87: cabeçalho e rodapé em amarelo, letra petróleo; dentro deles, o que era amarelo (traço do menu, botão, contorno do teclado) vira petróleo */
+.topo, footer { --ap-faixa: #F0B93A; --ap-creme: #0B3A42; --ap-creme-2: #123F47; --ap-flor: #0B3A42; --ap-terracota: #0B3A42; --ap-terra: #F6D27A; --ap-foco: #0B3A42; --ap-linha: rgba(11, 58, 66, .32); }
 .topo { position: sticky; top: 0; z-index: 50; background: var(--ap-faixa); border-bottom: 1px solid var(--ap-linha); }
 .topo .wrap { display: flex; align-items: center; gap: 16px; min-height: 68px; }
 .marca { display: flex; align-items: center; gap: 12px; color: var(--ap-creme); text-decoration: none; margin-right: auto; }
@@ -71,15 +73,15 @@ main:focus, footer:focus, nav:focus { outline: none; }
 .menu a:hover::after, .menu a.ativo::after, .menu button.dd-b:hover::after { transform: scaleX(1); }
 .menu a.ativo { color: var(--ap-flor); }
 .menu a.btn { margin-left: 10px; background: var(--ap-terracota); color: var(--ap-terra); border: 1px solid var(--ap-terracota); }
-.menu a.btn:hover { background: transparent; color: var(--ap-terracota); }
+.menu a.btn:hover { background: transparent; color: var(--ap-flor); }
 .menu a.btn::after { display: none; }
 .dd { position: relative; }
-.dd-l { position: absolute; top: calc(100% + 8px); right: 0; max-width: calc(100vw - 32px); min-width: 240px; background: var(--ap-faixa); border: 1px solid var(--ap-linha); padding: 6px; opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; box-shadow: 0 24px 48px -12px color-mix(in srgb, var(--ap-terra) 80%, transparent); }
+.dd-l { position: absolute; top: calc(100% + 8px); right: 0; max-width: calc(100vw - 32px); min-width: 240px; background: var(--ap-faixa); border: 1px solid var(--ap-linha); padding: 6px; opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; box-shadow: 0 24px 48px -12px color-mix(in srgb, rgb(4, 24, 28) 80%, transparent); }
 .dd.aberto .dd-l { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
 @media (max-width: 820px) { .dd { position: static; } .dd-l { left: 16px; right: 16px; top: 100%; min-width: 0; max-width: none; } }   /* no celular a lista ocupa a largura da tela, sem sair pela esquerda (auditoria de 14/12/2026) */
 .dd-l a { display: block; padding: 10px 12px; }
 .dd-l a::after { display: none; }
-.dd-l a:hover { background: var(--ap-terra-3); }
+.dd-l a:hover { background: var(--ap-terra); }
 .dd-b span { display: inline-block; transition: transform .2s; }
 .dd.aberto .dd-b span { transform: rotate(180deg); }
 @media (max-width: 820px) { .menu a.so-largo { display: none; } }
@@ -253,10 +255,10 @@ footer .rod-dir { grid-column: 1 / -1; margin-top: -16px; }
 .js .rev.feito { transition: background .25s, transform .15s; transition-delay: 0s; }
 
 /* voltar ao topo */
-.topo-btn { position: fixed; right: 18px; bottom: 18px; z-index: 60; min-width: 48px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--ap-terracota); border-radius: 2px; background: var(--ap-terracota); color: var(--ap-terra); font: inherit; font-weight: 600; cursor: pointer; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s, background .15s, color .15s; }
+.topo-btn { position: fixed; right: 18px; bottom: 18px; z-index: 60; min-width: 48px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--ap-terracota); border-radius: 2px; background: var(--ap-terra); color: var(--ap-flor); font: inherit; font-weight: 600; cursor: pointer; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s, transform .2s, background .15s, color .15s; }
 .topo-btn { visibility: hidden; }
 .topo-btn.mostra { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
-.topo-btn:hover { background: var(--ap-terra); color: var(--ap-terracota); }
+.topo-btn:hover { background: var(--ap-terra-3); color: var(--ap-creme); }
 
 /* mira que acompanha o mouse (o cursor do sistema continua visível) */
 .cursor { position: fixed; left: 0; top: 0; z-index: 200; width: 30px; height: 30px; margin: -15px 0 0 -15px; pointer-events: none; opacity: 0; transition: opacity .2s, width .2s, height .2s, margin .2s;
